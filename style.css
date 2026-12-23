@@ -17,7 +17,7 @@ a:hover { color: var(--ink); text-decoration-thickness: 0.14em; }
 /* The name sits on the empty wall to the left of the photo's subject. */
 .hero { position: relative; background: var(--wall); }
 .hero img { display: block; width: 100%; height: auto; max-height: 88vh; min-height: 45vw; object-fit: cover; object-position: 50% 12%; }
-h1 {
+.hero h1 {
   position: absolute;
   z-index: 1;
   top: clamp(1.5rem, 4vw, 4.5rem);
@@ -42,12 +42,23 @@ h2 + h3 { margin-top: 1.25rem; }
 .projects li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0.25rem 2rem; align-items: baseline; }
 .projects a { font-size: 1.25rem; font-weight: 600; line-height: 1.25; }
 .projects p { max-width: 40em; }
+.prose { margin-top: 1.25rem; max-width: 38em; text-wrap: pretty; }
 .contact { margin-top: 1.25rem; max-width: 34em; }
 .clock { margin-top: 1.5rem; max-width: 34em; font-variant-numeric: tabular-nums; }
 
+/* The bio page: a plain band of the same wall, then dated entries. */
+.band { background: var(--wall); color: #fff; padding: clamp(1.5rem, 3vw, 2.5rem) var(--gutter) clamp(2rem, 4vw, 3.5rem); }
+.band a { color: #fff; }
+.band :focus-visible { outline-color: #fff; }
+.band h1 { margin-top: clamp(2.5rem, 7vw, 6rem); font-size: clamp(2.4rem, 6vw, 5rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.03em; }
+.timeline { list-style: none; padding: 0; margin-top: 1.5rem; display: grid; gap: 1.75rem; }
+.timeline li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 4fr); gap: 0.15rem 2rem; align-items: baseline; }
+.timeline h3 { margin: 0; font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.note { margin-top: 0.35rem; max-width: 38em; }
+
 /* On phones the name moves above the photo, and the wall fades into its backdrop. */
 @media (max-width: 46rem) {
-  h1 { position: static; width: auto; padding: 1.75rem var(--gutter) 0.75rem; font-size: 13vw; }
+  .hero h1 { position: static; width: auto; padding: 1.75rem var(--gutter) 0.75rem; font-size: 13vw; }
   .hero img { max-height: none; min-height: 0; aspect-ratio: 1; object-position: 42% 0; -webkit-mask: linear-gradient(transparent, #000 12%); mask: linear-gradient(transparent, #000 12%); }
-  .projects li { grid-template-columns: minmax(0, 1fr); }
+  .projects li, .timeline li { grid-template-columns: minmax(0, 1fr); }
 }
