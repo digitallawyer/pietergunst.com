@@ -36,13 +36,18 @@ main { max-width: 90rem; padding: clamp(2.5rem, 5vw, 5rem) var(--gutter) clamp(3
 
 section { margin-top: clamp(3.5rem, 7vw, 6.5rem); }
 h2 { font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; }
-h3 { margin-top: 2.5rem; font-size: 1.125rem; font-weight: 400; }
-h2 + h3 { margin-top: 1.25rem; }
-.projects { list-style: none; padding: 0; margin-top: 1.25rem; display: grid; gap: 1.25rem; }
-.projects li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0.25rem 2rem; align-items: baseline; }
-.projects a { font-size: 1.25rem; font-weight: 600; line-height: 1.25; }
-.prose + .projects { margin-top: 1.75rem; }
-.projects p { max-width: 40em; }
+/* Homepage sections: heading on the left, content on the right. */
+.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 1.25rem 2rem; }
+.row h2 { font-size: 1.375rem; line-height: 1.3; }
+.row h2 a, .works a { text-decoration-color: transparent; }
+.row h2 a:hover, .works a:hover { text-decoration-color: currentColor; }
+.lead { font-size: 1.375rem; line-height: 1.45; max-width: 32em; text-wrap: pretty; }
+.sublinks { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem 1.75rem; }
+.works { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; }
+.works h3 { font-size: 1.1875rem; font-weight: 600; line-height: 1.35; }
+.works p { margin-top: 0.2rem; max-width: 26em; text-wrap: pretty; }
+.row .contact { margin-top: 0; }
+
 .prose { margin-top: 1.25rem; max-width: 38em; text-wrap: pretty; }
 .contact { margin-top: 1.25rem; max-width: 34em; }
 .clock { margin-top: 1.5rem; max-width: 34em; font-variant-numeric: tabular-nums; }
@@ -61,5 +66,5 @@ h2 + h3 { margin-top: 1.25rem; }
 @media (max-width: 46rem) {
   .hero h1 { position: static; width: auto; padding: 1.75rem var(--gutter) 0.75rem; font-size: 13vw; }
   .hero img { max-height: none; min-height: 0; aspect-ratio: 1; object-position: 42% 0; -webkit-mask: linear-gradient(transparent, #000 12%); mask: linear-gradient(transparent, #000 12%); }
-  .projects li, .timeline li { grid-template-columns: minmax(0, 1fr); }
+  .row, .works, .timeline li { grid-template-columns: minmax(0, 1fr); }
 }
