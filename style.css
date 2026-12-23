@@ -1,0 +1,53 @@
+/* Every colour comes from the photo: the green wall, and white. */
+:root {
+  --wall: #2b3a16;
+  --ink: #1c260f;
+  --link: #3f6212;
+  --gutter: clamp(1.25rem, 4.5vw, 5rem);
+  color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: #fff; -webkit-text-size-adjust: 100%; }
+body { color: var(--ink); font: 400 1.125rem/1.55 Besley, Rockwell, Georgia, serif; }
+
+a { color: var(--link); text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
+a:hover { color: var(--ink); text-decoration-thickness: 0.14em; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 4px; }
+
+/* The name sits on the empty wall to the left of the photo's subject. */
+.hero { position: relative; background: var(--wall); }
+.hero img { display: block; width: 100%; height: auto; max-height: 88vh; min-height: 45vw; object-fit: cover; object-position: 50% 12%; }
+h1 {
+  position: absolute;
+  z-index: 1;
+  top: clamp(1.5rem, 4vw, 4.5rem);
+  left: var(--gutter);
+  width: min-content;
+  color: #fff;
+  font-size: 8.4vw;
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+main { max-width: 90rem; padding: clamp(2.5rem, 5vw, 5rem) var(--gutter) clamp(3rem, 7vw, 6rem); }
+.bio p:first-child { font-size: clamp(1.4rem, 2.6vw, 2.4rem); line-height: 1.38; letter-spacing: -0.01em; max-width: 27em; text-wrap: pretty; }
+.aside { margin-top: 1.5rem; }
+
+section { margin-top: clamp(3.5rem, 7vw, 6.5rem); }
+h2 { font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; }
+h3 { margin-top: 2.5rem; font-size: 1.125rem; font-weight: 400; }
+h2 + h3 { margin-top: 1.25rem; }
+.projects { list-style: none; padding: 0; margin-top: 1.25rem; display: grid; gap: 1.25rem; }
+.projects li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0.25rem 2rem; align-items: baseline; }
+.projects a { font-size: 1.25rem; font-weight: 600; line-height: 1.25; }
+.projects p { max-width: 40em; }
+.contact { margin-top: 1.25rem; max-width: 34em; }
+.clock { margin-top: 1.5rem; max-width: 34em; font-variant-numeric: tabular-nums; }
+
+/* On phones the name moves above the photo, and the wall fades into its backdrop. */
+@media (max-width: 46rem) {
+  h1 { position: static; width: auto; padding: 1.75rem var(--gutter) 0.75rem; font-size: 13vw; }
+  .hero img { max-height: none; min-height: 0; aspect-ratio: 1; object-position: 42% 0; -webkit-mask: linear-gradient(transparent, #000 12%); mask: linear-gradient(transparent, #000 12%); }
+  .projects li { grid-template-columns: minmax(0, 1fr); }
+}
