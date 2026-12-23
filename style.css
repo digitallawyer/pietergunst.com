@@ -41,12 +41,22 @@ h2 { font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 600; line-height: 1.2; 
 .row h2 { font-size: 1.375rem; line-height: 1.3; }
 .row h2 a, .works a { text-decoration-color: transparent; }
 .row h2 a:hover, .works a:hover { text-decoration-color: currentColor; }
-.lead { font-size: 1.375rem; line-height: 1.45; max-width: 32em; text-wrap: pretty; }
+.lead { font-size: 1.375rem; line-height: 1.45; max-width: 46em; text-wrap: pretty; }
 .sublinks { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem 1.75rem; }
 .works { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; }
 .works h3 { font-size: 1.1875rem; font-weight: 600; line-height: 1.35; }
 .works p { margin-top: 0.2rem; max-width: 26em; text-wrap: pretty; }
 .row .contact { margin-top: 0; }
+.row + .row { margin-top: clamp(2.75rem, 4.5vw, 4rem); }
+/* Smaller desktop windows: a slimmer left column keeps the Legal.io text on two lines. */
+@media (min-width: 60rem) and (max-width: 74.99rem) {
+  .row { grid-template-columns: 11rem minmax(0, 1fr); gap: 1.25rem 1.5rem; }
+  .row h2 { font-size: 1.125rem; }
+  .lead { font-size: 1.125rem; }
+}
+@media (min-width: 70rem) {
+  .works { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 2.5rem; }
+}
 
 .prose { margin-top: 1.25rem; max-width: 38em; text-wrap: pretty; }
 .contact { margin-top: 1.25rem; max-width: 34em; }
